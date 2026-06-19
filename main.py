@@ -1,9 +1,7 @@
 import collections
 import re
 
-# ==========================================
 # 1. STRUKTUR DATA KUSTOM
-# ==========================================
 class Stack:
     """Implementasi Stack menggunakan list."""
     def __init__(self):
@@ -48,9 +46,7 @@ class Queue:
     def __len__(self):
         return len(self.items)
 
-# ==========================================
 # KONFIGURASI PRESEDENSI & ASOSIATIVITAS
-# ==========================================
 PRECEDENCE = {
     '+': 1, '-': 1,
     '*': 2, '/': 2,
@@ -63,9 +59,7 @@ ASSOCIATIVITY = {
     '^': 'R'
 }
 
-# ==========================================
 # 2. TOKENIZER
-# ==========================================
 def is_number(s):
     """Mengecek apakah string bisa diubah menjadi float."""
     try:
@@ -90,9 +84,7 @@ def tokenize(expression):
             
     return tokens
 
-# ==========================================
 # 3. INFIX KE POSTFIX (SHUNTING YARD)
-# ==========================================
 def infix_to_postfix(token_queue):
     """Mengubah antrean token Infix menjadi antrean token Postfix."""
     op_stack = Stack()
@@ -135,10 +127,7 @@ def infix_to_postfix(token_queue):
         output_queue.enqueue(top_op)
 
     return output_queue
-
-# ==========================================
 # 4. EVALUASI POSTFIX
-# ==========================================
 def evaluate_postfix(postfix_queue):
     """Mengevaluasi ekspresi postfix menjadi hasil akhir (float)."""
     stack = Stack()
@@ -170,9 +159,7 @@ def evaluate_postfix(postfix_queue):
 
     return stack.pop()
 
-# ==========================================
 # 5. ENGINE UTAMA & PENANGANAN ERROR
-# ==========================================
 def calculate(expression):
     """Mengeksekusi proses utuh dari tokenisasi hingga evaluasi."""
     try:
@@ -183,9 +170,7 @@ def calculate(expression):
     except Exception as e:
         return f"ERROR: {str(e)}"
 
-# ==========================================
 # 6. PEMROSES BATCH
-# ==========================================
 def process_batch(expr_queue):
     """Memproses banyak ekspresi secara berurutan (FIFO)."""
     results = []
@@ -195,18 +180,14 @@ def process_batch(expr_queue):
         results.append((expr, res))
     return results
 
-# ==========================================
 # GLOBAL STATE (RIWAYAT & UNDO)
-# ==========================================
 history_stack = Stack()
 
 def save_to_history(expr, result):
     if not str(result).startswith("ERROR"):
         history_stack.push((expr, result))
 
-# ==========================================
 # PENGUJIAN (TEST CASES)
-# ==========================================
 def run_tests():
     print("--- MENJALANKAN TEST CASES ---")
     test_cases = [
@@ -233,9 +214,7 @@ def run_tests():
         print(f"[{status}] Input: {expr:<15} | Output: {res:<25} | Catatan: {note}")
     print("------------------------------\n")
 
-# ==========================================
 # 8. PROGRAM UTAMA (MENU INTERAKTIF)
-# ==========================================
 def main_menu():
     while True:
         print("\n=== KALKULATOR SHUNTING YARD ===")
